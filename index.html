@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYMKHANA - Smart Fitness Platform</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0a0a0a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* HERO SECTION */
+
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.8)),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1800&q=80');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+}
+
+.hero-content{
+    animation:fadeUp 1.2s ease;
+}
+
+.logo{
+    font-size:6rem;
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:8px;
+    color:#00e5ff;
+    text-shadow:
+    0 0 10px #00e5ff,
+    0 0 20px #00e5ff,
+    0 0 40px #00e5ff;
+}
+
+.tagline{
+    margin-top:10px;
+    font-size:1.3rem;
+    color:#ddd;
+}
+
+.hero-btn{
+    margin-top:30px;
+    padding:14px 30px;
+    border:none;
+    border-radius:40px;
+    background:#00e5ff;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 25px #00e5ff;
+}
+
+/* SECTION */
+
+.section{
+    padding:60px 10%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:2rem;
+    color:#00e5ff;
+}
+
+/* FORM */
+
+.form-box{
+    background:#121212;
+    padding:30px;
+    border-radius:20px;
+    max-width:700px;
+    margin:auto;
+    box-shadow:0 0 30px rgba(0,229,255,.15);
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#1c1c1c;
+    color:white;
+}
+
+.generate-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#00e5ff;
+    color:black;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    display:none;
+    padding:50px 5%;
+}
+
+.greeting{
+    text-align:center;
+    font-size:2rem;
+    margin-bottom:30px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#121212;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 0 20px rgba(255,255,255,.05);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#00e5ff;
+}
+
+.card ul{
+    padding-left:20px;
+}
+
+.card li{
+    margin-bottom:8px;
+}
+
+/* PROGRESS */
+
+.progress{
+    margin-top:15px;
+}
+
+.progress-bar{
+    height:12px;
+    background:#333;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    width:70%;
+    background:linear-gradient(90deg,#00e5ff,#00ff88);
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#050505;
+    color:#888;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.logo{
+    font-size:4rem;
+}
+
+.tagline{
+    font-size:1rem;
+}
+
+.greeting{
+    font-size:1.5rem;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="logo">GYMKHANA</h1>
+        <p class="tagline">
+            Train Smart. Eat Better. Live Strong.
+        </p>
+
+        <button class="hero-btn"
+        onclick="document.getElementById('userForm').scrollIntoView({behavior:'smooth'})">
+        Start Your Fitness Journey
+        </button>
+    </div>
+</section>
+
+<!-- USER FORM -->
+
+<section class="section" id="userForm">
+
+<h2 class="title">Personal Fitness Planner</h2>
+
+<div class="form-box">
+
+<div class="input-group">
+<label>Name</label>
+<input type="text" id="name">
+</div>
+
+<div class="input-group">
+<label>Weight (kg)</label>
+<input type="number" id="weight">
+</div>
+
+<div class="input-group">
+<label>Fitness Goal</label>
+<select id="goal">
+<option value="Weight Loss">Weight Loss</option>
+<option value="Weight Gain">Weight Gain</option>
+<option value="Bulking">Bulking (Muscle Building)</option>
+</select>
+</div>
+
+<button class="generate-btn" onclick="generatePlan()">
+Generate My Fitness Plan
+</button>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section class="dashboard" id="dashboard">
+
+<h2 class="greeting" id="greeting"></h2>
+
+<div class="cards">
+
+<!-- PROFILE -->
+
+<div class="card">
+<h3><i class="fa-solid fa-user"></i> User Profile</h3>
+
+<p id="profile"></p>
+
+<div class="progress">
+<p>Fitness Progress</p>
+<div class="progress-bar">
+<div class="progress-fill"></div>
+</div>
+</div>
+
+</div>
+
+<!-- DIET -->
+
+<div class="card">
+<h3><i class="fa-solid fa-bowl-food"></i> Diet Plan</h3>
+<ul id="diet"></ul>
+</div>
+
+<!-- PROTEIN -->
+
+<div class="card">
+<h3><i class="fa-solid fa-dumbbell"></i> Protein Sources</h3>
+<ul id="protein"></ul>
+</div>
+
+<!-- WORKOUT -->
+
+<div class="card">
+<h3><i class="fa-solid fa-fire"></i> Workout Plan</h3>
+<ul id="workout"></ul>
+</div>
+
+<!-- TIMING -->
+
+<div class="card">
+<h3><i class="fa-solid fa-clock"></i> Meal Timing</h3>
+<ul id="timing"></ul>
+</div>
+
+<!-- SLEEP -->
+
+<div class="card">
+<h3><i class="fa-solid fa-moon"></i> Sleep Schedule</h3>
+<ul id="sleep"></ul>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 GYMKHANA | Smart Fitness Platform
+</footer>
+
+<script>
+
+function generatePlan(){
+
+const name=document.getElementById("name").value;
+const weight=document.getElementById("weight").value;
+const goal=document.getElementById("goal").value;
+
+let diet=[];
+let workout=[];
+let timing=[];
+let sleep=[];
+
+const protein=[
+"Eggs",
+"Chicken Breast",
+"Fish",
+"Paneer",
+"Milk",
+"Soy Chunks",
+"Lentils",
+"Nuts & Seeds"
+];
+
+if(goal==="Weight Loss"){
+
+diet=[
+"Breakfast: Oats + Fruits",
+"Lunch: Vegetables + Roti",
+"Snack: Sprouts + Green Tea",
+"Dinner: Salad + Eggs"
+];
+
+workout=[
+"Walking",
+"Jogging",
+"Cycling",
+"HIIT",
+"Cardio"
+];
+
+timing=[
+"Breakfast: 7-8 AM",
+"Lunch: 12:30-1:30 PM",
+"Snack: 4-5 PM",
+"Dinner: 7-8 PM"
+];
+
+sleep=[
+"Sleep: 10 PM",
+"Wake: 5:30-6 AM"
+];
+
+document.documentElement.style.setProperty('--accent','#00ff88');
+}
+
+if(goal==="Weight Gain"){
+
+diet=[
+"Breakfast: Milk + Banana",
+"Lunch: Rice + Dal",
+"Snack: Peanut Butter Sandwich",
+"Dinner: Paneer + Rice"
+];
+
+workout=[
+"Resistance Training",
+"Bodyweight Exercises",
+"Strength Training"
+];
+
+timing=[
+"Breakfast: 7-8 AM",
+"Mid-Morning: 10:30 AM",
+"Lunch: 1 PM",
+"Pre Workout: 4:30 PM",
+"Post Workout: 6:30 PM",
+"Dinner: 8 PM"
+];
+
+sleep=[
+"Sleep: 10 PM",
+"Wake: 6 AM",
+"7-9 Hours Sleep"
+];
+
+}
+
+if(goal==="Bulking"){
+
+diet=[
+"Breakfast: Eggs + Oats",
+"Lunch: Chicken + Rice",
+"Snack: Whey Protein",
+"Dinner: Paneer + Rice"
+];
+
+workout=[
+"Heavy Weightlifting",
+"Deadlifts",
+"Bench Press",
+"Squats",
+"Progressive Overload"
+];
+
+timing=[
+"Breakfast: 7-8 AM",
+"Mid-Morning: 10:30 AM",
+"Lunch: 1 PM",
+"Pre Workout: 4:30 PM",
+"Post Workout: 6:30 PM",
+"Dinner: 8 PM"
+];
+
+sleep=[
+"Sleep: 10-10:30 PM",
+"Wake: 6 AM",
+"7-9 Hours Sleep"
+];
+
+}
+
+document.getElementById("dashboard").style.display="block";
+
+document.getElementById("greeting").innerHTML=
+`Welcome, ${name}! 🔥`;
+
+document.getElementById("profile").innerHTML=
+`
+<b>Name:</b> ${name}<br>
+<b>Weight:</b> ${weight} kg<br>
+<b>Goal:</b> ${goal}
+`;
+
+document.getElementById("diet").innerHTML=
+diet.map(item=>`<li>${item}</li>`).join("");
+
+document.getElementById("protein").innerHTML=
+protein.map(item=>`<li>${item}</li>`).join("");
+
+document.getElementById("workout").innerHTML=
+workout.map(item=>`<li>${item}</li>`).join("");
+
+document.getElementById("timing").innerHTML=
+timing.map(item=>`<li>${item}</li>`).join("");
+
+document.getElementById("sleep").innerHTML=
+sleep.map(item=>`<li>${item}</li>`).join("");
+
+document.getElementById("dashboard")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+</script>
+
+</body>
+</html>
